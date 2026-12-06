@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Course Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h1>Examination Management Portal</h1>
+    <h2>Course Management</h2>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <h3>
+        {% if edit_course %}
+            Edit Course
+        {% else %}
+            Add New Course
+        {% endif %}
+    </h3>
+
+    <form method="POST" action="{{ url_for('manage_courses') }}">
+
+        <input type="hidden" name="edit_id"
+               value="{{ edit_course[0] if edit_course else '' }}">
+
+        <label>Course ID:</label>
+        <input type="number" name="course_id"
+               value="{{ edit_course[0] if edit_course else '' }}"
+               min="1" required>
+        <br><br>
+
+        <label>Course Name:</label>
+        <input type="text" name="course_name"
+               value="{{ edit_course[1] if edit_course else '' }}"
+               required>
+        <br><br>
+
+        <label>Description:</label>
+        <textarea name="description">{{ edit_course[2] if edit_course else '' }}</textarea>
+        <br><br>
+
+        <button type="submit">
+            {% if edit_course %}
+                Update Course
+            {% else %}
+                Add Course
+            {% endif %}
+        </button>
+
+        {% if edit_course %}
+            <a href="{{ url_for('manage_courses') }}">Cancel</a>
+        {% endif %}
+
+    </form>
+
+    <hr>
+
+    <h3>Existing Courses</h3>
+
+    {% if courses %}
+        <table border="1" cellpadding="10">
+
+            <tr>
+                <th>Course ID</th>
+                <th>Course Name</th>
+                <th>Description</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+
+            {% for course in courses %}
+            <tr>
+                <td>{{ course[0] }}</td>
+                <td>{{ course[1] }}</td>
+                <td>{{ course[2] }}</td>
+                <td>{{ course[3] }}</td>
+                <td>
+                    <a href="{{ url_for('manage_courses', edit=course[0]) }}">
+                        Edit
+                    </a>
+
+                    <form method="POST"
+                          action="{{ url_for('delete_course', course_id=course[0]) }}"
+                          onsubmit="return confirm('Are you sure you want to delete this course?');">
+
+                        <button type="submit">Delete</button>
+
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+
+        </table>
+    {% else %}
+        <p>No courses added yet.</p>
+    {% endif %}
+
+    <br>
+
+    <a href="{{ url_for('admin_dashboard') }}">Back to Dashboard</a>
+
+</body>
+</html>

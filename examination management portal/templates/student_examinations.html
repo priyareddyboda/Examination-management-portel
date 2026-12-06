@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Available Examinations</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h2>Available Examinations</h2>
+
+    <form method="GET">
+
+        <input type="text" name="search"
+               placeholder="Search examination or course"
+               value="{{ search }}">
+
+        <button type="submit">Search</button>
+
+    </form>
+
+    <br>
+
+    <table border="1" cellpadding="10">
+
+        <tr>
+            <th>Examination ID</th>
+            <th>Examination Name</th>
+            <th>Course</th>
+            <th>Available Slots</th>
+            <th>Action</th>
+        </tr>
+
+        {% for exam in examinations %}
+
+        <tr>
+            <td>{{ exam[0] }}</td>
+            <td>{{ exam[1] }}</td>
+            <td>{{ exam[2] }}</td>
+            <td>{{ exam[3] }}</td>
+
+            <td>
+                {% if exam[3] > 0 %}
+                    <a href="{{ url_for('student_exam_slots', exam_id=exam[0]) }}">
+                        View Slots
+                    </a>
+                {% else %}
+                    No Slots Available
+                {% endif %}
+            </td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    {% if not examinations %}
+        <p>No examinations found.</p>
+    {% endif %}
+
+    <br>
+
+    <a href="{{ url_for('student_dashboard') }}">Back to Dashboard</a>
+
+    <br><br>
+
+    <a href="{{ url_for('logout') }}">Logout</a>
+
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search Students and Examiners</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h2>Search Students and Examiners</h2>
+
+    <form method="POST">
+
+        <input type="text" name="search"
+               placeholder="Enter name, email or department"
+               required>
+
+        <button type="submit">Search</button>
+
+    </form>
+
+    <hr>
+
+    <h3>Students</h3>
+
+    <table border="1" cellpadding="8">
+
+        <tr>
+            <th>Student ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Department</th>
+        </tr>
+
+        {% for student in students %}
+        <tr>
+            <td>{{ student[0] }}</td>
+            <td>{{ student[1] }}</td>
+            <td>{{ student[2] }}</td>
+            <td>{{ student[3] }}</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    {% if not students %}
+        <p>No student records found.</p>
+    {% endif %}
+
+    <h3>Examiners</h3>
+
+    <table border="1" cellpadding="8">
+
+        <tr>
+            <th>Examiner ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Department</th>
+            <th>Status</th>
+        </tr>
+
+        {% for examiner in examiners %}
+        <tr>
+            <td>{{ examiner[0] }}</td>
+            <td>{{ examiner[1] }}</td>
+            <td>{{ examiner[2] }}</td>
+            <td>{{ examiner[3] }}</td>
+            <td>{{ examiner[4] }}</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    {% if not examiners %}
+        <p>No examiner records found.</p>
+    {% endif %}
+
+    <br>
+
+    <a href="{{ url_for('admin_dashboard') }}">Back to Admin Dashboard</a>
+
+</body>
+</html>

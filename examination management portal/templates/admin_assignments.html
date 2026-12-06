@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Examiner Assignment</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h2>Assign Examiners to Examinations</h2>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST">
+
+        <label>Select Examiner:</label>
+        <select name="examiner_id" required>
+            <option value="">Select Examiner</option>
+
+            {% for examiner in examiners %}
+                <option value="{{ examiner[0] }}">
+                    {{ examiner[0] }} - {{ examiner[1] }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <br><br>
+
+        <label>Select Examination:</label>
+        <select name="exam_id" required>
+            <option value="">Select Examination</option>
+
+            {% for exam in examinations %}
+                <option value="{{ exam[0] }}">
+                    {{ exam[0] }} - {{ exam[1] }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <br><br>
+
+        <button type="submit">Assign Examiner</button>
+
+    </form>
+
+    <hr>
+
+    <h2>Existing Assignments</h2>
+
+    <table border="1" cellpadding="8">
+
+        <tr>
+            <th>Assignment ID</th>
+            <th>Examiner ID</th>
+            <th>Examiner Name</th>
+            <th>Examination ID</th>
+            <th>Examination Name</th>
+            <th>Action</th>
+        </tr>
+
+        {% for assignment in assignments %}
+        <tr>
+            <td>{{ assignment[0] }}</td>
+            <td>{{ assignment[1] }}</td>
+            <td>{{ assignment[2] }}</td>
+            <td>{{ assignment[3] }}</td>
+            <td>{{ assignment[4] }}</td>
+            <td>
+                <form method="POST"
+                      action="{{ url_for('delete_assignment', assignment_id=assignment[0]) }}">
+                    <button type="submit">Remove</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    <br>
+
+    <a href="{{ url_for('admin_dashboard') }}">Back to Admin Dashboard</a>
+
+</body>
+</html>

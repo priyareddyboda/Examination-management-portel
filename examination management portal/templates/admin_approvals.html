@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registration Approvals</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h1>Examination Management Portal</h1>
+    <h2>Pending Registration Requests</h2>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    {% if pending_users %}
+
+        <table border="1" cellpadding="10">
+
+            <tr>
+                <th>Username</th>
+                <th>Role</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Department</th>
+                <th>Action</th>
+            </tr>
+
+            {% for user in pending_users %}
+
+            <tr>
+                <td>{{ user[1] }}</td>
+                <td>{{ user[2] }}</td>
+                <td>{{ user[3] }}</td>
+                <td>{{ user[4] }}</td>
+                <td>{{ user[5] }}</td>
+
+                <td>
+                    <form method="POST"
+                          action="{{ url_for('approve_registration', user_id=user[0]) }}">
+                        <button type="submit">Approve</button>
+                    </form>
+
+                    <form method="POST"
+                          action="{{ url_for('reject_registration', user_id=user[0]) }}">
+                        <button type="submit">Reject</button>
+                    </form>
+                </td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    {% else %}
+
+        <p>No pending registrations.</p>
+
+    {% endif %}
+
+    <br>
+
+    <a href="{{ url_for('admin_dashboard') }}">Back to Dashboard</a>
+
+</body>
+</html>

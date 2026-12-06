@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h1>Examination Management Portal</h1>
+    <h2>Admin Dashboard</h2>
+
+    <p>Welcome, {{ username }}</p>
+
+    <h3>Dashboard Overview</h3>
+
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>Total Courses</th>
+            <th>Total Examinations</th>
+            <th>Total Examiners</th>
+        </tr>
+
+        <tr>
+            <td>{{ total_courses }}</td>
+            <td>{{ total_examinations }}</td>
+            <td>{{ total_examiners }}</td>
+        </tr>
+
+        <tr>
+            <th>Total Students</th>
+            <th>Total Examination Slots</th>
+            <th>Total Bookings</th>
+        </tr>
+
+        <tr>
+            <td>{{ total_students }}</td>
+            <td>{{ total_slots }}</td>
+            <td>{{ total_bookings }}</td>
+        </tr>
+    </table>
+
+    <br>
+
+    <a href="{{ url_for('logout') }}">Logout</a>
+
+    <br><br>
+
+<a href="{{ url_for('admin_approvals') }}">
+    Manage Registration Approvals
+</a>
+
+<br><br>
+
+<a href="{{ url_for('manage_courses') }}">
+    Manage Courses
+</a>
+
+<br><br>
+
+<a href="{{ url_for('manage_examinations') }}">
+    Manage Examinations
+</a>
+
+<br><br>
+
+<a href="{{ url_for('manage_rubrics') }}">
+    Manage Examination Rubrics
+</a>
+
+<br><br>
+
+<a href="{{ url_for('manage_assignments') }}">Assign Examiners</a>
+
+<br><br>
+
+<a href="{{ url_for('manage_settings') }}">Manage Slot and Booking Settings</a>
+
+<br><br>
+
+<a href="{{ url_for('view_all_slots') }}">View All Examination Slots</a>
+
+<br><br>
+
+<a href="{{ url_for('view_all_bookings') }}">View All Student Bookings</a>
+
+<br><br>
+
+<a href="{{ url_for('admin_search') }}">Search Students and Examiners</a>
+
+
+</body>
+</html>

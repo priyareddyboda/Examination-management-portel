@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registration</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h2>Examination Management Portal - Registration</h2>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST">
+
+        <label>Name:</label>
+        <input type="text" name="name" required>
+        <br><br>
+
+        <label>Username:</label>
+        <input type="text" name="username" required>
+        <br><br>
+
+        <label>Email:</label>
+        <input type="email" name="email" required>
+        <br><br>
+
+        <label>Password:</label>
+        <input type="password" name="password" required>
+        <br><br>
+
+        <label>Department:</label>
+        <input type="text" name="department">
+        <br><br>
+
+        <label>Register as:</label>
+        <select name="role" required>
+            <option value="">Select Role</option>
+            <option value="Student">Student</option>
+            <option value="Examiner">Examiner</option>
+        </select>
+        <br><br>
+
+        <button type="submit">Register</button>
+
+    </form>
+
+    <p>Already registered? <a href="{{ url_for('login') }}">Login</a></p>
+
+</body>
+</html>

@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h2>Student Dashboard</h2>
+
+    <h3>Welcome, {{ student[1] }}</h3>
+
+    <hr>
+
+    <h3>Dashboard Summary</h3>
+
+    <table border="1" cellpadding="10">
+
+        <tr>
+            <th>Available Examinations</th>
+            <th>Upcoming Examinations</th>
+            <th>Booked Slots</th>
+            <th>Published Results</th>
+        </tr>
+
+        <tr>
+            <td>{{ exams }}</td>
+            <td>{{ upcoming }}</td>
+            <td>{{ booked }}</td>
+            <td>{{ results }}</td>
+        </tr>
+
+    </table>
+
+    <hr>
+
+    <h3>Available Slots for Each Examination</h3>
+
+    <table border="1" cellpadding="10">
+
+        <tr>
+            <th>Examination ID</th>
+            <th>Examination Name</th>
+            <th>Available Slots</th>
+        </tr>
+
+        {% for exam in exam_slots %}
+
+        <tr>
+            <td>{{ exam[0] }}</td>
+            <td>{{ exam[1] }}</td>
+            <td>{{ exam[2] }}</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    {% if not exam_slots %}
+        <p>No active examinations available.</p>
+    {% endif %}
+
+    <hr>
+
+    
+    <a href="{{ url_for('logout') }}">Logout</a>
+
+    <br><br>
+
+    <a href="{{ url_for('student_examinations') }}">View Examinations</a>
+
+    <br><br>
+
+    <a href="{{ url_for('student_bookings') }}">My Bookings</a>
+
+    <br><br>
+
+    <a href="{{ url_for('student_results') }}">View Results</a>
+
+    <br><br>
+
+    <a href="{{ url_for('student_profile') }}">Edit Profile</a>
+
+    
+</body>
+</html>

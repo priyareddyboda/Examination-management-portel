@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manage Examination Slots</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h2>Manage Examination Slots</h2>
+
+    {% if edit_slot %}
+        <h3>Edit Examination Slot</h3>
+    {% else %}
+        <h3>Create Examination Slot</h3>
+    {% endif %}
+
+    {% if edit_slot or slot_creation == 'Open' %}
+
+        {% if examinations %}
+
+        <form method="POST">
+
+            {% if edit_slot %}
+                <input type="hidden" name="action" value="edit">
+                <input type="hidden" name="slot_id" value="{{ edit_slot[0] }}">
+            {% else %}
+                <input type="hidden" name="action" value="create">
+            {% endif %}
+
+            <label>Select Examination:</label>
+
+            <select name="exam_id" required>
+                {% for exam in examinations %}
+                    <option value="{{ exam[0] }}"
+                    {% if edit_slot and edit_slot[1] == exam[0] %}selected{% endif %}>
+                        {{ exam[0] }} - {{ exam[1] }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <br><br>
+
+            <label>Exam Date:</label>
+            <input type="date" name="exam_date"
+                   value="{{ edit_slot[2] if edit_slot else '' }}" required>
+
+            <br><br>
+
+            <label>Start Time:</label>
+            <input type="time" name="start_time"
+                   value="{{ edit_slot[3] if edit_slot else '' }}" required>
+
+            <br><br>
+
+            <label>End Time:</label>
+            <input type="time" name="end_time"
+                   value="{{ edit_slot[4] if edit_slot else '' }}" required>
+
+            <br><br>
+
+            <label>Maximum Capacity:</label>
+            <input type="number" name="max_capacity" min="1"
+                   value="{{ edit_slot[5] if edit_slot else '' }}" required>
+
+            <br><br>
+
+            {% if edit_slot %}
+                <button type="submit">Update Slot</button>
+                <a href="{{ url_for('examiner_slots') }}">Cancel</a>
+            {% else %}
+                <button type="submit">Create Slot</button>
+            {% endif %}
+
+        </form>
+
+        {% else %}
+            <p>No examinations have been assigned to you.</p>
+        {% endif %}
+
+    {% else %}
+        <p>Admin has closed slot creation.</p>
+    {% endif %}
+
+    <hr>
+
+    <h3>My Created Slots</h3>
+
+    <table border="1" cellpadding="8">
+
+        <tr>
+            <th>Slot ID</th>
+            <th>Examination</th>
+            <th>Date</th>
+            <th>Start Time</th>
+            <th>End Time</th>
+            <th>Maximum Capacity</th>
+            <th>Available Seats</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for slot in slots %}
+
+        <tr>
+            <td>{{ slot[0] }}</td>
+            <td>{{ slot[1] }}</td>
+            <td>{{ slot[2] }}</td>
+            <td>{{ slot[3] }}</td>
+            <td>{{ slot[4] }}</td>
+            <td>{{ slot[5] }}</td>
+            <td>{{ slot[6] }}</td>
+            <td>{{ slot[7] }}</td>
+
+            <td>
+                <a href="{{ url_for('examiner_slots', edit=slot[0]) }}">Edit</a>
+
+                <form method="POST">
+                    <input type="hidden" name="action" value="delete">
+                    <input type="hidden" name="slot_id" value="{{ slot[0] }}">
+                    <input type="hidden" name="exam_id" value="0">
+                    <input type="hidden" name="exam_date" value="2000-01-01">
+                    <input type="hidden" name="start_time" value="00:00">
+                    <input type="hidden" name="end_time" value="00:01">
+                    <input type="hidden" name="max_capacity" value="1">
+                    <button type="submit">Delete</button>
+                </form>
+            </td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    {% if not slots %}
+        <p>No slots created yet.</p>
+    {% endif %}
+
+    <br>
+
+    <a href="{{ url_for('examiner_dashboard') }}">Back to Dashboard</a>
+
+</body>
+</html>

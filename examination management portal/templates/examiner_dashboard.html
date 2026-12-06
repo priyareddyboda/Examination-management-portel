@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Examiner Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h2>Welcome, {{ examiner_name }}</h2>
+
+    <h3>Examiner Dashboard</h3>
+
+    <h3>Dashboard Summary</h3>
+
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>Total Assigned Examinations</th>
+            <th>Total Slots Created</th>
+            <th>Total Students Booked</th>
+            <th>Pending Evaluations</th>
+        </tr>
+
+        <tr>
+            <td>{{ total_examinations }}</td>
+            <td>{{ total_slots }}</td>
+            <td>{{ total_bookings }}</td>
+            <td>{{ pending_evaluations }}</td>
+        </tr>
+    </table>
+
+    <h3>My Assigned Examinations</h3>
+
+    <table border="1" cellpadding="8">
+        <tr>
+            <th>Exam ID</th>
+            <th>Examination Name</th>
+            <th>Examination Type</th>
+            <th>Course Name</th>
+        </tr>
+
+        {% for exam in assigned_examinations %}
+        <tr>
+            <td>{{ exam[0] }}</td>
+            <td>{{ exam[1] }}</td>
+            <td>{{ exam[2] }}</td>
+            <td>{{ exam[3] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    {% if not assigned_examinations %}
+        <p>No examinations have been assigned to you yet.</p>
+    {% endif %}
+
+    <br>
+
+    <a href="{{ url_for('logout') }}">Logout</a>
+
+    <br><br>
+
+    
+    <a href="{{ url_for('examiner_slots') }}">Manage Examination Slots</a>
+
+    <br><br>
+
+    
+    <a href="{{ url_for('examiner_bookings') }}">View Booked Students</a>
+
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Portal Settings</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h2>Manage Portal Settings</h2>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST">
+
+        <h3>Examiner Slot Creation</h3>
+
+        <select name="slot_creation">
+            <option value="Open"
+                {% if settings[0] == 'Open' %}selected{% endif %}>
+                Open
+            </option>
+
+            <option value="Closed"
+                {% if settings[0] == 'Closed' %}selected{% endif %}>
+                Closed
+            </option>
+        </select>
+
+        <h3>Student Slot Booking</h3>
+
+        <select name="student_booking">
+            <option value="Open"
+                {% if settings[1] == 'Open' %}selected{% endif %}>
+                Open
+            </option>
+
+            <option value="Closed"
+                {% if settings[1] == 'Closed' %}selected{% endif %}>
+                Closed
+            </option>
+        </select>
+
+        <br><br>
+
+        <button type="submit">Save Settings</button>
+
+    </form>
+
+    <br>
+
+    <a href="{{ url_for('admin_dashboard') }}">Back to Dashboard</a>
+
+</body>
+</html>

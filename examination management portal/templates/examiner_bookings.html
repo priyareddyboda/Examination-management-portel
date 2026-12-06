@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Booked Students</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h2>Booked Students</h2>
+
+    <table border="1" cellpadding="8">
+
+        <tr>
+            <th>Booking ID</th>
+            <th>Student Name</th>
+            <th>Email</th>
+            <th>Department</th>
+            <th>Examination</th>
+            <th>Exam Date</th>
+            <th>Start Time</th>
+            <th>End Time</th>
+            <th>Booking Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for booking in bookings %}
+
+        <tr>
+            <td>{{ booking[0] }}</td>
+            <td>{{ booking[1] }}</td>
+            <td>{{ booking[2] }}</td>
+            <td>{{ booking[3] }}</td>
+            <td>{{ booking[4] }}</td>
+            <td>{{ booking[5] }}</td>
+            <td>{{ booking[6] }}</td>
+            <td>{{ booking[7] }}</td>
+            <td>{{ booking[8] }}</td>
+            <td>{{ booking[9] }}</td>
+
+            <td>
+                {% if booking[9] == 'Booked' %}
+                    <a href="{{ url_for('examiner_evaluate', booking_id=booking[0]) }}">
+                        Evaluate
+                    </a>
+                {% elif booking[9] == 'Completed' %}
+                    Evaluated
+                {% endif %}
+            </td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    {% if not bookings %}
+        <p>No students have booked your examination slots yet.</p>
+    {% endif %}
+
+    <br>
+
+    <a href="{{ url_for('examiner_dashboard') }}">Back to Dashboard</a>
+
+    <br><br>
+
+    <a href="{{ url_for('logout') }}">Logout</a>
+
+</body>
+</html>

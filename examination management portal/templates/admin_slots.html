@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All Examination Slots</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h2>All Examination Slots</h2>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <table border="1" cellpadding="8">
+
+        <tr>
+            <th>Slot ID</th>
+            <th>Exam ID</th>
+            <th>Examination Name</th>
+            <th>Examiner ID</th>
+            <th>Examiner Name</th>
+            <th>Date</th>
+            <th>Start Time</th>
+            <th>End Time</th>
+            <th>Maximum Capacity</th>
+            <th>Available Seats</th>
+            <th>Status</th>
+        </tr>
+
+        {% for slot in slots %}
+        <tr>
+            <td>{{ slot[0] }}</td>
+            <td>{{ slot[1] }}</td>
+            <td>{{ slot[2] }}</td>
+            <td>{{ slot[3] }}</td>
+            <td>{{ slot[4] }}</td>
+            <td>{{ slot[5] }}</td>
+            <td>{{ slot[6] }}</td>
+            <td>{{ slot[7] }}</td>
+            <td>{{ slot[8] }}</td>
+            <td>{{ slot[9] }}</td>
+            <td>{{ slot[10] }}</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    {% if not slots %}
+        <p>No examination slots available.</p>
+    {% endif %}
+
+    <br>
+
+    <a href="{{ url_for('admin_dashboard') }}">Back to Admin Dashboard</a>
+
+</body>
+</html>

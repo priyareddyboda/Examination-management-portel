@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h2>My Examination Results</h2>
+
+    <table border="1" cellpadding="10">
+
+        <tr>
+            <th>Examination</th>
+            <th>Marks Obtained</th>
+            <th>Examiner Remarks</th>
+        </tr>
+
+        {% for result in results %}
+
+        <tr>
+            <td>{{ result[0] }}</td>
+            <td>{{ result[1] }}</td>
+            <td>{{ result[2] }}</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    {% if not results %}
+        <p>No published results available.</p>
+    {% endif %}
+
+    <br>
+
+    <a href="{{ url_for('student_dashboard') }}">Back to Dashboard</a>
+
+</body>
+</html>

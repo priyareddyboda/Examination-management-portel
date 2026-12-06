@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Bookings</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h2>My Bookings</h2>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <table border="1" cellpadding="10">
+
+        <tr>
+            <th>Examination</th>
+            <th>Exam Date</th>
+            <th>Start Time</th>
+            <th>End Time</th>
+            <th>Booking Date</th>
+            <th>Action</th>
+        </tr>
+
+        {% for booking in bookings %}
+
+        <tr>
+            <td>{{ booking[1] }}</td>
+            <td>{{ booking[2] }}</td>
+            <td>{{ booking[3] }}</td>
+            <td>{{ booking[4] }}</td>
+            <td>{{ booking[5] }}</td>
+
+            <td>
+                {% if booking_open %}
+                    <a href="{{ url_for('cancel_booking', booking_id=booking[0]) }}"
+                       onclick="return confirm('Are you sure you want to cancel this booking?')">
+                        Cancel
+                    </a>
+                {% else %}
+                    Cancellation Closed
+                {% endif %}
+            </td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    {% if not bookings %}
+        <p>You have no active bookings.</p>
+    {% endif %}
+
+    <br>
+
+    <a href="{{ url_for('student_dashboard') }}">Back to Dashboard</a>
+
+</body>
+</html>
